@@ -1,0 +1,112 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.resume-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 16mm 17mm;
+  background: #fff;
+}
+
+.resume-header {
+  border-bottom: 1px solid #111;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.resume-name {
+  margin: 0 0 4px;
+  font-size: 20pt;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.resume-contact {
+  color: #222;
+  font-size: 9.5pt;
+}
+
+.resume-section {
+  margin: 0 0 11px;
+  break-inside: avoid;
+}
+
+.resume-section h2 {
+  margin: 0 0 5px;
+  border-bottom: 1px solid #bbb;
+  padding-bottom: 2px;
+  color: #111;
+  font-size: 11pt;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.resume-section p {
+  margin: 0 0 5px;
+}
+
+.resume-list {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+
+.resume-list li {
+  margin: 0 0 3px;
+  padding-left: 1px;
+}
+
+.resume-item {
+  margin-bottom: 8px;
+}
+
+.resume-item-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.resume-item-meta {
+  margin-bottom: 3px;
+  color: #333;
+  font-style: italic;
+}
+
+.skills-line {
+  margin-bottom: 4px;
+}
+
+.skills-label {
+  font-weight: 700;
+}
+
+@media screen {
+  body {
+    background: #f4f4f4;
+  }
+
+  .resume-page {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    margin: 24px auto;
+  }
+}

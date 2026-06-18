@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career-Ops Personal Dashboard 开发说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #eef3f7;
+      --ink: #17202a;
+      --muted: #5d6b7c;
+      --line: #d9e0e7;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --accent-soft: #d9f1ee;
+      --warning: #a15c07;
+      --warning-soft: #fff4d8;
+      --danger: #b42318;
+      --danger-soft: #ffebe9;
+      --success: #137333;
+      --success-soft: #e4f5e8;
+      --code-bg: #15202b;
+      --code-ink: #f4f7fb;
+      --shadow: 0 12px 32px rgba(23, 32, 42, 0.08);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 20px;
+      background: #13202b;
+      color: #eaf1f8;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav-subtitle {
+      margin: 0 0 22px;
+      color: #a9bac8;
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #dbe7f1;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+    }
+
+    main {
+      min-width: 0;
+      padding: 36px;
+    }
+
+    .hero {
+      margin: 0 auto 28px;
+      max-width: 1180px;
+      padding: 34px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent-strong);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 58px);
+    }
+
+    .lead {
+      max-width: 920px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-grid,
+    .two-col,
+    .three-col,
+    .four-col {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 26px;
+    }
+
+    .two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .four-col {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .metric,
+    .card {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .metric {
+      background: var(--surface-alt);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 22px rgba(23, 32, 42, 0.04);
+    }
+
+    section > h2 {
+      margin: 0 0 16px;
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 20px;
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tag.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tag.success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .note,
+    .warning,
+    .success {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid;
+    }
+
+    .note {
+      background: #eef6ff;
+      border-color: #c6dcf4;
+    }
+
+    .warning {
+      background: var(--warning-soft);
+      border-color: #f1d18b;
+    }
+
+    .success {
+      background: var(--success-soft);
+      border-color: #bce3c5;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .step {
+      min-height: 94px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 800;
+    }
+
+    code {
+      padding: 2px 5px;
+      background: #edf2f7;
+      border-radius: 4px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow: auto;
+      margin: 14px 0;
+      padding: 16px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+    }
+
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    details > div {
+      padding: 0 14px 14px;
+    }
+
+    .checklist {
+      columns: 2;
+      column-gap: 32px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      break-inside: avoid;
+      position: relative;
+      margin: 0 0 8px;
+      padding-left: 24px;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--accent);
+      border-radius: 3px;
+      background: #fff;
+    }
+
+    .footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 0 36px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+      }
+
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .hero-grid,
+      .two-col,
+      .three-col,
+      .four-col,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="nav-title">Career Dashboard</p>
+      <p class="nav-subtitle">基于 Career-Ops 的个人求职系统开发说明</p>
+      <nav aria-label="页面目录">
+        <a href="#summary">项目总览</a>
+        <a href="#scope">一期范围</a>
+        <a href="#architecture">总体架构</a>
+        <a href="#stack">技术栈</a>
+        <a href="#config">配置与初始化</a>
+        <a href="#adapter">Career-Ops Adapter</a>
+        <a href="#models">数据模型</a>
+        <a href="#api">API 设计</a>
+        <a href="#pages">页面设计</a>
+        <a href="#sources">Job Source 策略</a>
+        <a href="#sync">输出同步</a>
+        <a href="#ai">AI 与语言层</a>
+        <a href="#prompts">Prompt 模板</a>
+        <a href="#epics">开发任务拆分</a>
+        <a href="#acceptance">验收标准</a>
+        <a href="#agent">开发 Agent 指令</a>
+        <a href="#phase-two">第二阶段</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero" id="summary">
+        <p class="eyebrow">Development Specification v0.2</p>
+        <h1>Career-Ops Based Personal Career Dashboard</h1>
+        <p class="lead">
+          这是一个建立在开源 <code>santifer/career-ops</code> 之上的个人 AI 求职 Dashboard。第一期目标不是重写 Career-Ops，而是为它增加 Web UI、数据库、用户偏好、语言层、标签策略和稳定的 Adapter，让用户可以在人工确认的前提下完成职位导入、评估、排序、材料生成和申请跟踪。
+        </p>
+        <div class="hero-grid" aria-label="项目核心定位">
+          <div class="metric">
+            <strong>项目定位</strong>
+            <span>Career-Ops 增强外壳 + 个人求职 Dashboard + AI 工作流扩展</span>
+          </div>
+          <div class="metric">
+            <strong>核心引擎</strong>
+            <span>Career-Ops 负责岗位评估、CV 匹配、ATS 简历、Cover Letter 和 Tracker</span>
+          </div>
+          <div class="metric">
+            <strong>本系统职责</strong>
+            <span>Web UI、用户数据、语言偏好、同步、导入、标签、批处理和总结</span>
+          </div>
+          <div class="metric">
+            <strong>安全边界</strong>
+            <span>不自动提交申请，不登录第三方，不绕过验证码或反爬</span>
+          </div>
+        </div>
+        <div class="success">
+          <strong>一句话介绍：</strong>
+          This project is a personal AI job-search dashboard built on top of Career-Ops. It adds a Web UI, language preferences, resume and cover letter management, SEEK/LinkedIn job import, job ranking, mass-apply preparation, priority-role workflows, and result synchronization from Career-Ops reports and tracker files.
+        </div>
+      </header>
+
+      <section id="scope">
+        <h2>一期范围</h2>
+        <div class="two-col">
+          <div>
+            <h3>第一阶段必须做</h3>
+            <ul>
+              <li>通过 Web 页面管理简历和 Cover Letter。</li>
+              <li>通过 Web 页面触发或辅助触发 Career-Ops 岗位评估。</li>
+              <li>从 SEEK、LinkedIn 或手动粘贴导入职位信息。</li>
+              <li>使用 Career-Ops 或 AI 对职位给出匹配度。</li>
+              <li>按匹配度从高到低展示职位。</li>
+              <li>支持海投职位、重点职位、跳过、已申请、面试中、已拒绝等标记。</li>
+              <li>海投职位使用通用简历，并批量生成轻量定制 Cover Letter。</li>
+              <li>重点职位调用 Career-Ops 深度评估，生成定制简历建议、CV 和 Cover Letter。</li>
+              <li>支持 JD 翻译语言、分析报告展示语言和 Cover Letter 输出语言，Cover Letter 默认英文。</li>
+              <li>第一期使用文字总结和简单统计，不接复杂 BI。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>第一阶段明确不做</h3>
+            <ul>
+              <li>不自动登录 SEEK 或 LinkedIn。</li>
+              <li>不自动提交申请。</li>
+              <li>不绕过验证码，不绕过反爬。</li>
+              <li>不保存第三方账号密码。</li>
+              <li>不做大规模爬虫。</li>
+              <li>不做多用户 SaaS。</li>
+              <li>不做复杂 BI 报表。</li>
+              <li>不完全替代 Career-Ops。</li>
+              <li>不修改 Career-Ops 核心源码，除非必要。</li>
+              <li>不把 Career-Ops 输出格式写死到 UI，必须通过 Adapter 隔离。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>产品决策</h3>
+        <div class="note">
+          <code>你的系统 = Web UI + 数据库 + 用户偏好 + 中文/英文语言层 + 标签策略 + Career-Ops Adapter</code>
+          <br />
+          <code>Career-Ops = AI 求职引擎</code>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>总体架构</h2>
+        <p>第一期推荐将 Career-Ops 作为本地目录依赖，通过 backend 调用 Career-Ops 命令、读取输出文件并同步到自己的数据库。后续可以改为 Git submodule。</p>
+        <pre><code>career-dashboard/
+├── frontend/                         # React Web Dashboard
+│   ├── Job Search
+│   ├── Job List
+│   ├── Job Detail
+│   ├── Resume Manager
+│   ├── Cover Letter Manager
+│   ├── Batch Apply
+│   └── Settings
+├── backend/                          # ASP.NET Core API
+│   ├── Auth
+│   ├── User Profile
+│   ├── Job Management
+│   ├── CareerOps Adapter
+│   ├── AI Translation Adapter
+│   ├── Material Management
+│   └── Dashboard Summary
+├── data-store/                       # SQLite / PostgreSQL
+└── career-ops/                       # Git submodule or local dependency
+    ├── cv.md
+    ├── config/profile.yml
+    ├── portals.yml
+    ├── reports/
+    ├── output/
+    ├── data/applications.md
+    └── scripts / npm commands</code></pre>
+
+        <h3>推荐目录</h3>
+        <pre><code>/career-dashboard
+  /frontend
+  /backend
+  /career-ops</code></pre>
+
+        <h3>后续 submodule 方式</h3>
+        <pre><code>git submodule add https://github.com/santifer/career-ops.git career-ops</code></pre>
+
+        <div class="warning">
+          <strong>关键约束：</strong>不要直接改 Career-Ops 源码。所有调用都应经过 backend 的 Career-Ops Adapter。
+        </div>
+      </section>
+
+      <section id="stack">
+        <h2>技术栈</h2>
+        <div class="three-col">
+          <div class="card">
+            <h3>Frontend</h3>
+            <ul>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Vite</li>
+              <li>Tailwind CSS</li>
+              <li>React Router</li>
+              <li>TanStack Query</li>
+              <li>Zustand</li>
+              <li>React Hook Form</li>
+              <li>Markdown editor / viewer</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Backend</h3>
+            <ul>
+              <li>ASP.NET Core Web API</li>
+              <li>EF Core</li>
+              <li>SQLite MVP</li>
+              <li>JWT Auth</li>
+              <li>Hosted service 或手动触发 Background Job</li>
+              <li>File System Access</li>
+              <li>Process Runner for Career-Ops commands</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Runtime 与 AI</h3>
+            <ul>
+              <li>Node.js</li>
+              <li>npm</li>
+              <li>Playwright Chromium</li>
+              <li>Claude / Codex / Gemini / OpenCode / Qwen 等本地 AI CLI</li>
+              <li>OpenAI / DeepSeek API 可用于翻译和二次解释</li>
+              <li>Career-Ops root path 必须可配置</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="config">
+        <h2>配置与初始化</h2>
+        <h3>appsettings.Development.json</h3>
+        <pre><code>{
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=career_dashboard.db"
+  },
+  "CareerOps": {
+    "RootPath": "../career-ops",
+    "CliCommand": "claude",
+    "NodeCommand": "node",
+    "NpmCommand": "npm",
+    "DefaultCvPath": "cv.md",
+    "ProfilePath": "config/profile.yml",
+    "TrackerPath": "data/applications.md",
+    "ReportsPath": "reports",
+    "OutputPath": "output"
+  },
+  "Ai": {
+    "Provider": "OpenAI",
+    "ApiKey": "",
+    "Model": "gpt-4o-mini"
+  },
+  "Jwt": {
+    "Key": "CHANGE_ME_DEV_SECRET",
+    "Issuer": "CareerDashboard",
+    "Audience": "CareerDashboard"
+  }
+}</code></pre>
+
+        <h3>Career-Ops 初始化要求</h3>
+        <pre><code>cd career-ops
+npm install
+npx playwright install chromium
+npm run doctor</code></pre>
+
+        <div class="note">
+          如果本地未安装或未配置 Career-Ops，Web 系统必须显示：
+          <code>Career-Ops is not configured. Please set CareerOps:RootPath in appsettings.</code>
+        </div>
+      </section>
+
+      <section id="adapter">
+        <h2>Career-Ops Adapter</h2>
+        <p>这是本项目最重要的模块。所有调用 Career-Ops 的地方必须通过 <code>ICareerOpsService</code>，Controller 不应直接运行命令或读取 Career-Ops 文件。</p>
+
+        <details open>
+          <summary>ICareerOpsService</summary>
+          <div>
+            <pre><code>public interface ICareerOpsService
+{
+    Task&lt;CareerOpsHealthResult&gt; CheckHealthAsync();
+
+    Task SyncUserProfileToCareerOpsAsync(Guid userId);
+    Task SyncResumeToCareerOpsAsync(Guid userId, Guid resumeId);
+
+    Task&lt;CareerOpsJobEvaluationResult&gt; EvaluateJobFromUrlAsync(Guid userId, Guid jobId);
+    Task&lt;CareerOpsJobEvaluationResult&gt; EvaluateJobFromTextAsync(Guid userId, Guid jobId);
+
+    Task&lt;CareerOpsMaterialResult&gt; GenerateCoverLetterAsync(Guid userId, Guid jobId, CoverLetterMode mode);
+    Task&lt;CareerOpsMaterialResult&gt; GenerateTailoredCvAsync(Guid userId, Guid jobId);
+
+    Task&lt;CareerOpsBatchResult&gt; BatchEvaluateAsync(Guid userId, List&lt;Guid&gt; jobIds);
+    Task&lt;CareerOpsBatchResult&gt; BatchGenerateCoverLettersAsync(Guid userId, List&lt;Guid&gt; jobIds);
+
+    Task&lt;CareerOpsTrackerSyncResult&gt; SyncTrackerToDatabaseAsync(Guid userId);
+    Task&lt;CareerOpsReportResult&gt; ReadReportAsync(Guid userId, Guid jobId);
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Process Runner</summary>
+          <div>
+            <pre><code>public interface IProcessRunner
+{
+    Task&lt;ProcessResult&gt; RunAsync(
+        string workingDirectory,
+        string command,
+        string arguments,
+        CancellationToken cancellationToken);
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>File Mapper</summary>
+          <div>
+            <pre><code>public interface ICareerOpsFileMapper
+{
+    string GetCvPath(Guid userId);
+    string GetProfilePath(Guid userId);
+    string GetTrackerPath(Guid userId);
+    string GetReportsPath(Guid userId);
+    string GetOutputPath(Guid userId);
+}</code></pre>
+          </div>
+        </details>
+
+        <h3>调用策略</h3>
+        <div class="three-col">
+          <div class="card">
+            <h4>Mode A: File Sync Only</h4>
+            <ul>
+              <li>写入 <code>cv.md</code>。</li>
+              <li>写入 <code>config/profile.yml</code>。</li>
+              <li>写入 job input markdown。</li>
+              <li>读取 <code>reports/</code>、<code>output/</code>、<code>data/applications.md</code>。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Mode B: Command Wrapper</h4>
+            <ul>
+              <li>由 backend 调用 npm scripts 或 node scripts。</li>
+              <li>适合 PDF、健康检查和文件生成。</li>
+              <li>命令示例：<code>npm run doctor</code>。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Mode C: AI CLI Prompt Runner</h4>
+            <ul>
+              <li>backend 生成 prompt 文件。</li>
+              <li>调用 claude / opencode / codex。</li>
+              <li>Career-Ops 生成 reports、output、tracker。</li>
+              <li>backend 读取并同步结果。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="warning">
+          自动 CLI 调用不稳定时，必须退化为手动 fallback：Web 页面生成 Career-Ops Prompt，用户复制到 Claude/Codex/OpenCode，运行后点击 “Sync Results” 读取输出。
+        </div>
+      </section>
+
+      <section id="models">
+        <h2>数据模型</h2>
+        <p>第一期数据库需要覆盖用户、职业画像、简历、Cover Letter 模板、职位、申请材料和 Career-Ops 运行日志。</p>
+
+        <details open>
+          <summary>User 与 UserProfile</summary>
+          <div>
+            <pre><code>public class User
+{
+    public Guid Id { get; set; }
+    public string Email { get; set; } = "";
+    public string PasswordHash { get; set; } = "";
+    public string DisplayName { get; set; } = "";
+    public string PreferredLanguage { get; set; } = "zh-CN";
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}
+
+public class UserProfile
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public string CurrentTitle { get; set; } = "";
+    public string TargetTitlesJson { get; set; } = "";
+    public string TargetLocationsJson { get; set; } = "";
+    public string CoreSkillsJson { get; set; } = "";
+    public string CareerStory { get; set; } = "";
+    public string Strengths { get; set; } = "";
+    public string Weaknesses { get; set; } = "";
+    public string AvoidRoles { get; set; } = "";
+    public string JobSearchGoal { get; set; } = "";
+    public DateTime UpdatedAt { get; set; }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Resume 与 CoverLetterTemplate</summary>
+          <div>
+            <pre><code>public class Resume
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public string Name { get; set; } = "";
+    public ResumeType Type { get; set; }
+    public string ContentMarkdown { get; set; } = "";
+    public bool IsDefault { get; set; }
+    public bool SyncedToCareerOps { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}
+
+public enum ResumeType
+{
+    Master = 1,
+    General = 2,
+    Tailored = 3
+}
+
+public class CoverLetterTemplate
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public string Name { get; set; } = "";
+    public string ContentMarkdown { get; set; } = "";
+    public bool IsDefault { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Job</summary>
+          <div>
+            <pre><code>public class Job
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public string Source { get; set; } = ""; // SEEK, LinkedIn, Manual, CareerOpsScanner
+    public string SourceUrl { get; set; } = "";
+    public string ApplyUrl { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Company { get; set; } = "";
+    public string Location { get; set; } = "";
+    public string WorkMode { get; set; } = "";
+    public string SalaryText { get; set; } = "";
+    public string OriginalDescription { get; set; } = "";
+    public string TranslatedDescription { get; set; } = "";
+    public string TranslationLanguage { get; set; } = "";
+    public int MatchScore { get; set; }
+    public string MatchGrade { get; set; } = ""; // Career-Ops A-F or internal grade
+    public string MatchSummary { get; set; } = "";
+    public string StrengthsJson { get; set; } = "";
+    public string GapsJson { get; set; } = "";
+    public string Recommendation { get; set; } = ""; // MassApply, Priority, Skip
+    public JobTag Tag { get; set; }
+    public JobStatus Status { get; set; }
+    public string CareerOpsReportPath { get; set; } = "";
+    public string CareerOpsOutputPath { get; set; } = "";
+    public string CareerOpsTrackerId { get; set; } = "";
+    public DateTime? FoundAt { get; set; }
+    public DateTime? EvaluatedAt { get; set; }
+    public DateTime? AppliedAt { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}
+
+public enum JobTag
+{
+    Unmarked = 0,
+    MassApply = 1,
+    Priority = 2,
+    Skip = 3
+}
+
+public enum JobStatus
+{
+    Found = 1,
+    Imported = 2,
+    Evaluating = 3,
+    Evaluated = 4,
+    ReadyToApply = 5,
+    Applied = 6,
+    Interviewing = 7,
+    Rejected = 8,
+    Offer = 9,
+    Archived = 10,
+    Error = 99
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>JobApplicationMaterial 与 CareerOpsRun</summary>
+          <div>
+            <pre><code>public class JobApplicationMaterial
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public Guid JobId { get; set; }
+    public Guid? ResumeId { get; set; }
+    public string ResumeDraftMarkdown { get; set; } = "";
+    public string CoverLetterDraftMarkdown { get; set; } = "";
+    public string CareerOpsCvPdfPath { get; set; } = "";
+    public string CareerOpsCoverLetterPdfPath { get; set; } = "";
+    public string AiNotes { get; set; } = "";
+    public MaterialStatus Status { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+}
+
+public enum MaterialStatus
+{
+    Draft = 1,
+    NeedsReview = 2,
+    Approved = 3,
+    UsedForApplication = 4
+}
+
+public class CareerOpsRun
+{
+    public Guid Id { get; set; }
+    public Guid UserId { get; set; }
+    public Guid? JobId { get; set; }
+    public string RunType { get; set; } = ""; // HealthCheck, Evaluate, Cover, Pdf, Batch, Sync
+    public string Command { get; set; } = "";
+    public string Arguments { get; set; } = "";
+    public string WorkingDirectory { get; set; } = "";
+    public string Status { get; set; } = ""; // Pending, Running, Succeeded, Failed
+    public string StdOut { get; set; } = "";
+    public string StdErr { get; set; } = "";
+    public string ErrorMessage { get; set; } = "";
+    public DateTime StartedAt { get; set; }
+    public DateTime? CompletedAt { get; set; }
+}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="api">
+        <h2>API 设计</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Auth</h3>
+            <pre><code>POST /api/auth/register
+POST /api/auth/login
+GET  /api/auth/me</code></pre>
+          </div>
+          <div class="card">
+            <h3>Settings</h3>
+            <pre><code>GET /api/settings
+PUT /api/settings</code></pre>
+          </div>
+          <div class="card">
+            <h3>Career-Ops</h3>
+            <pre><code>GET  /api/career-ops/health
+POST /api/career-ops/sync-profile
+POST /api/career-ops/sync-resume/{resumeId}
+POST /api/career-ops/sync-tracker
+GET  /api/career-ops/runs
+GET  /api/career-ops/runs/{id}</code></pre>
+          </div>
+          <div class="card">
+            <h3>Resume</h3>
+            <pre><code>GET    /api/resumes
+POST   /api/resumes
+GET    /api/resumes/{id}
+PUT    /api/resumes/{id}
+DELETE /api/resumes/{id}
+POST   /api/resumes/{id}/set-default
+POST   /api/resumes/{id}/sync-to-career-ops</code></pre>
+          </div>
+          <div class="card">
+            <h3>Cover Letter Templates</h3>
+            <pre><code>GET    /api/cover-letter-templates
+POST   /api/cover-letter-templates
+PUT    /api/cover-letter-templates/{id}
+DELETE /api/cover-letter-templates/{id}
+POST   /api/cover-letter-templates/{id}/set-default</code></pre>
+          </div>
+          <div class="card">
+            <h3>Job Search</h3>
+            <pre><code>POST /api/job-search/generate-url
+POST /api/job-search/import-single
+POST /api/job-search/import-text
+POST /api/job-search/import-from-career-ops-tracker</code></pre>
+          </div>
+          <div class="card">
+            <h3>Jobs</h3>
+            <pre><code>GET    /api/jobs
+GET    /api/jobs/{id}
+POST   /api/jobs
+PUT    /api/jobs/{id}
+DELETE /api/jobs/{id}
+POST   /api/jobs/{id}/translate
+POST   /api/jobs/{id}/evaluate-career-ops
+POST   /api/jobs/{id}/evaluate-local
+POST   /api/jobs/{id}/generate-career-ops-prompt
+POST   /api/jobs/{id}/mark
+POST   /api/jobs/{id}/status</code></pre>
+          </div>
+          <div class="card">
+            <h3>Materials 与 Dashboard</h3>
+            <pre><code>POST /api/jobs/{id}/generate-cover-career-ops
+POST /api/jobs/{id}/generate-tailored-cv-career-ops
+POST /api/jobs/batch-generate-cover-career-ops
+POST /api/jobs/batch-evaluate-career-ops
+GET  /api/jobs/{id}/materials
+PUT  /api/materials/{id}
+POST /api/materials/{id}/approve
+GET  /api/dashboard/summary</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="pages">
+        <h2>页面设计</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>页面</th>
+              <th>路径</th>
+              <th>核心功能</th>
+              <th>主要操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Setup / Career-Ops Health</td>
+              <td><code>/setup/career-ops</code></td>
+              <td>显示 Root Path，检查目录、npm install、<code>npm run doctor</code>、<code>cv.md</code>、<code>profile.yml</code>、Playwright 和最近运行记录。</td>
+              <td>Check Health, Sync Profile, Sync Resume, Open Career-Ops Folder, Sync Tracker</td>
+            </tr>
+            <tr>
+              <td>Resume Manager</td>
+              <td><code>/resumes</code></td>
+              <td>编辑 Master Resume 和 General Resume，一键同步到 Career-Ops <code>cv.md</code>，覆盖前必须确认。</td>
+              <td>Create, Edit, Set Default, Sync to Career-Ops</td>
+            </tr>
+            <tr>
+              <td>Cover Letter Manager</td>
+              <td><code>/cover-letters</code></td>
+              <td>编辑通用模板，标记默认模板，查看 Career-Ops 生成的 Cover Letter 草稿。</td>
+              <td>Create, Edit, Set Default, Delete</td>
+            </tr>
+            <tr>
+              <td>Job Search</td>
+              <td><code>/job-search</code></td>
+              <td>选择 SEEK / LinkedIn / Manual / Career-Ops Scanner，输入关键词和地点，生成搜索链接，粘贴 URL 或 JD 并导入。</td>
+              <td>Translate JD, Evaluate by Career-Ops, Generate Career-Ops Prompt</td>
+            </tr>
+            <tr>
+              <td>Jobs</td>
+              <td><code>/jobs</code></td>
+              <td>展示 Match Score、Career-Ops Grade、Title、Company、Source、Location、Tag、Status、Apply URL、Report、Updated At。</td>
+              <td>View, Evaluate, Generate Cover Letter, Generate Tailored CV, Mark Mass Apply, Mark Priority, Mark Skip, Open Apply URL</td>
+            </tr>
+            <tr>
+              <td>Job Detail</td>
+              <td><code>/jobs/:id</code></td>
+              <td>展示基本信息、原始 JD、翻译 JD、Career-Ops 报告摘要、AI 二次解释、匹配分、优势、短板、建议策略、报告文件、输出文件、材料和状态流转。</td>
+              <td>Translate, Evaluate, Generate Prompt, Sync Result, Generate Cover Letter, Generate Tailored CV, Mark Ready To Apply, Mark Applied</td>
+            </tr>
+            <tr>
+              <td>Batch Apply</td>
+              <td><code>/batch</code></td>
+              <td>显示所有 MassApply 且未申请职位，多选，批量调用 Career-Ops 或生成 prompt，批量生成 Cover Letter，展示任务运行状态。</td>
+              <td>Batch Generate, Open Apply URL, Mark Applied</td>
+            </tr>
+            <tr>
+              <td>Dashboard</td>
+              <td><code>/dashboard</code></td>
+              <td>展示总职位数、已评估、高分、海投、重点、Ready To Apply、Applied、本周建议、适合职位类型和下一步行动。</td>
+              <td>Review Summary, Jump to Jobs, Jump to Batch</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sources">
+        <h2>Job Source 策略</h2>
+        <div class="three-col">
+          <div class="card">
+            <h3>SEEK</h3>
+            <ul>
+              <li>生成搜索 URL。</li>
+              <li>用户手动打开。</li>
+              <li>用户粘贴 JD 或职位文本。</li>
+              <li>系统导入。</li>
+              <li>不自动登录，不自动投递。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>LinkedIn</h3>
+            <ul>
+              <li>生成搜索 URL。</li>
+              <li>用户手动打开。</li>
+              <li>用户粘贴 JD 或职位文本。</li>
+              <li>系统导入。</li>
+              <li>不自动登录，不自动 Easy Apply，不批量爬取。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Career-Ops Scanner</h3>
+            <ul>
+              <li>提供 <code>portals.yml</code> 编辑入口。</li>
+              <li>提供 Sync Career-Ops Tracker 按钮。</li>
+              <li>从 Career-Ops tracker 导入岗位记录到数据库。</li>
+              <li>不要重写 Career-Ops Scanner。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sync">
+        <h2>Career-Ops 输出同步</h2>
+        <div class="flow" aria-label="结果同步流程">
+          <div class="step">
+            <strong>1. 生成输入</strong>
+            <span>写入简历、画像、职位文本或 prompt。</span>
+          </div>
+          <div class="step">
+            <strong>2. 运行 Career-Ops</strong>
+            <span>自动 CLI 或用户手动复制 prompt。</span>
+          </div>
+          <div class="step">
+            <strong>3. 读取 Tracker</strong>
+            <span>解析 applications.md 中的职位、状态、报告和分数。</span>
+          </div>
+          <div class="step">
+            <strong>4. 读取 Reports</strong>
+            <span>根据 tracker id 或 URL 匹配 markdown 报告。</span>
+          </div>
+          <div class="step">
+            <strong>5. 同步 Output</strong>
+            <span>保存 CV / Cover Letter HTML 或 PDF 路径。</span>
+          </div>
+        </div>
+
+        <h3>Tracker</h3>
+        <p>Career-Ops tracker 可能位于 <code>career-ops/data/applications.md</code>。系统需要解析 tracker id、title、company、url、status、report path、pdf path、score / grade 和 notes。解析失败时不要中断整个同步，应记录错误到 <code>CareerOpsRun</code>。</p>
+
+        <h3>Reports</h3>
+        <p>Career-Ops reports 目录为 <code>career-ops/reports/</code>。系统需要根据 Job 的 tracker id 或 URL 匹配 report，读取 markdown，提取摘要，存到 <code>Job.MatchSummary</code> 或 CareerOpsReport 表，并保留原始 markdown。</p>
+
+        <h3>Output</h3>
+        <p>Career-Ops output 目录为 <code>career-ops/output/</code>。系统需要识别 CV HTML、CV PDF、Cover Letter HTML、Cover Letter PDF。第一期可以只保存路径，不需要复制文件。</p>
+      </section>
+
+      <section id="ai">
+        <h2>AI 翻译与语言层</h2>
+        <p>Career-Ops 原始输出通常更偏英文求职场景。Dashboard 需要提供语言层，让用户选择展示语言，并对 JD、报告摘要和行动建议做翻译或二次解释。</p>
+        <div class="three-col">
+          <div class="card">
+            <h3>支持语言</h3>
+            <ul>
+              <li><code>zh-CN</code></li>
+              <li><code>en</code></li>
+              <li><code>zh-TW</code></li>
+              <li>后续可扩展 <code>ja</code>、<code>ko</code>、<code>fr</code>、<code>es</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>翻译对象</h3>
+            <ul>
+              <li>JD 原文。</li>
+              <li>Career-Ops 报告摘要。</li>
+              <li>匹配原因。</li>
+              <li>短板。</li>
+              <li>下一步行动。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>不翻译对象</h3>
+            <ul>
+              <li>技术栈名称。</li>
+              <li>公司名。</li>
+              <li>编程语言。</li>
+              <li>Cloud service 名称。</li>
+              <li>产品名。</li>
+              <li>简历最终英文输出默认不翻译成中文。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompts">
+        <h2>Prompt 模板</h2>
+        <details open>
+          <summary>Career-Ops 手动执行 Prompt</summary>
+          <div>
+            <pre><code>You are working inside the career-ops project.
+
+Please evaluate the following job for my profile and CV.
+
+Use the existing Career-Ops evaluation workflow.
+Generate:
+1. structured evaluation
+2. fit score / grade
+3. recommendation
+4. tailored CV suggestions
+5. cover letter draft if appropriate
+6. tracker entry
+7. report file
+
+Important:
+- Do not submit any application.
+- I will review everything manually.
+- If the role is weak, recommend skip.
+- If the role is acceptable but not special, mark it as MassApply.
+- If the role is highly aligned, mark it as Priority.
+
+Job URL:
+{{jobUrl}}
+
+Job Description:
+{{jobDescription}}
+
+My target:
+{{userProfile}}
+
+Output should be saved into Career-Ops reports/output/tracker according to the project conventions.</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>JD 翻译 Prompt</summary>
+          <div>
+            <pre><code>Translate this job description into {{targetLanguage}}.
+
+Rules:
+- Keep technical terms in English.
+- Keep company names unchanged.
+- Do not summarize.
+- Preserve bullet structure.
+
+JD:
+{{jobDescription}}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Career-Ops 报告二次解释 Prompt</summary>
+          <div>
+            <pre><code>You are a bilingual career coach.
+
+Explain the following Career-Ops report in {{targetLanguage}} for the candidate.
+
+Focus on:
+1. Whether this job is worth applying
+2. Why the score is high or low
+3. What resume changes are needed
+4. What cover letter angle is best
+5. Whether this should be MassApply, Priority or Skip
+
+Do not invent new experience.
+
+Career-Ops report:
+{{careerOpsReport}}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="epics">
+        <h2>第一阶段开发任务拆分</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Epic</th>
+              <th>要实现什么</th>
+              <th>验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Project Setup</td>
+              <td>创建 frontend、backend，配置 SQLite、Swagger、JWT、CareerOps settings，实现 <code>/api/health</code>。</td>
+              <td>前后端可启动，API 可访问，CareerOps RootPath 可配置。</td>
+            </tr>
+            <tr>
+              <td>2. Career-Ops Health Adapter</td>
+              <td>实现 <code>ICareerOpsService.CheckHealthAsync</code>，检查目录、package.json、cv.md、profile.yml，可选运行 <code>npm run doctor</code>，前端 Setup 页面展示结果。</td>
+              <td>Web 页面能显示 Career-Ops 是否可用。</td>
+            </tr>
+            <tr>
+              <td>3. Auth + User Profile</td>
+              <td>注册、登录、JWT、语言设置、目标岗位、技能、职业故事。</td>
+              <td>用户登录后可保存求职偏好和语言。</td>
+            </tr>
+            <tr>
+              <td>4. Resume Sync</td>
+              <td>Resume CRUD、默认 Resume、同步到 Career-Ops <code>cv.md</code>、覆盖确认、Sync 日志。</td>
+              <td>Web 中编辑简历后可同步到 Career-Ops。</td>
+            </tr>
+            <tr>
+              <td>5. Cover Letter Template</td>
+              <td>Template CRUD、默认模板，用于后续生成 prompt 或 AI 输出。</td>
+              <td>用户可维护通用 Cover Letter 模板。</td>
+            </tr>
+            <tr>
+              <td>6. Job Import</td>
+              <td>Job CRUD、SEEK search URL generation、LinkedIn search URL generation、Manual import、Paste JD import、Job list。</td>
+              <td>用户可以创建 Job，保存 source 和 applyUrl。</td>
+            </tr>
+            <tr>
+              <td>7. JD Translation</td>
+              <td>按用户语言翻译 JD，保存原文和翻译，Job Detail 显示双语。</td>
+              <td>用户可以看到中文 JD 分析。</td>
+            </tr>
+            <tr>
+              <td>8. Career-Ops Evaluation Integration</td>
+              <td>优先实现 fallback：生成手动 prompt，用户复制到 CLI，运行后点击 Sync Result。自动调用作为增强，backend 调用 AI CLI / node command，存储 run 状态，成功后同步结果。</td>
+              <td>用户可以生成 Career-Ops 评估 prompt，同步输出到 Web，Job 显示匹配分、报告和建议。</td>
+            </tr>
+            <tr>
+              <td>9. Tagging + Ranking</td>
+              <td>MatchScore、CareerOpsGrade、Tag、Status，Jobs 按 MatchScore 降序，支持手动覆盖 Tag。</td>
+              <td>用户可以标记海投和重点职位，列表按匹配度排序。</td>
+            </tr>
+            <tr>
+              <td>10. Mass Apply Flow</td>
+              <td>列出 MassApply 未申请职位，多选，使用通用 Resume，调用 Career-Ops Cover Letter 或生成 prompt，保存材料，人工确认，标记 ReadyToApply / Applied。</td>
+              <td>海投职位可以批量准备材料，但不会自动提交申请。</td>
+            </tr>
+            <tr>
+              <td>11. Priority Job Flow</td>
+              <td>对 Priority 职位展示深度分析，调用 Career-Ops tailored CV / cover，保存定制建议和文件路径，用户人工审核。</td>
+              <td>重点职位可以得到简历修改建议和定制材料。</td>
+            </tr>
+            <tr>
+              <td>12. Dashboard Summary</td>
+              <td>基础统计、AI 文字总结、下一步行动建议。</td>
+              <td>首页能告诉用户今天应该重点处理哪些职位。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="acceptance">
+        <h2>UI 验收标准</h2>
+        <p>第一期完成后，用户必须可以完成以下端到端流程：</p>
+        <ol class="checklist">
+          <li>登录系统。</li>
+          <li>设置目标语言。</li>
+          <li>设置职业目标和技能。</li>
+          <li>编辑简历。</li>
+          <li>同步简历到 Career-Ops。</li>
+          <li>编辑 Cover Letter 模板。</li>
+          <li>生成 SEEK / LinkedIn 搜索链接。</li>
+          <li>手动导入职位 JD。</li>
+          <li>翻译 JD。</li>
+          <li>生成 Career-Ops 评估 prompt。</li>
+          <li>同步 Career-Ops 输出结果。</li>
+          <li>按匹配度查看职位。</li>
+          <li>标记海投 / 重点 / 跳过。</li>
+          <li>批量为海投职位准备 Cover Letter。</li>
+          <li>为重点职位生成定制简历建议。</li>
+          <li>人工打开申请地址并提交。</li>
+          <li>手动标记已申请。</li>
+          <li>查看求职 Dashboard 文字总结。</li>
+        </ol>
+      </section>
+
+      <section id="agent">
+        <h2>开发 Agent 执行指令</h2>
+        <pre><code>You are building a personal Web Dashboard on top of the existing santifer/career-ops project.
+
+Do not rebuild Career-Ops from scratch.
+
+The system must treat Career-Ops as the job-search AI engine and provide:
+1. Web UI
+2. user profile and language preferences
+3. resume and cover letter management
+4. job import from SEEK / LinkedIn / manual paste
+5. Career-Ops Adapter
+6. result sync from Career-Ops reports/output/tracker
+7. tagging and ranking
+8. mass apply preparation
+9. priority job preparation
+10. dashboard summary
+
+Important rules:
+- Do not implement automatic application submission.
+- Do not log in to SEEK or LinkedIn.
+- Do not bypass captcha or anti-bot systems.
+- Do not scrape aggressively.
+- Do not modify Career-Ops core source unless absolutely necessary.
+- Prefer adapter/wrapper integration.
+- Provide manual fallback prompts when automated CLI execution is not stable.
+- Keep the MVP working before adding advanced features.
+- All file paths must be configurable.
+- All Career-Ops command runs must be logged.
+- If Career-Ops is missing or misconfigured, show a clear setup screen.
+
+Development order:
+1. Project setup
+2. Career-Ops health check
+3. Auth and user profile
+4. Resume manager and sync
+5. Cover letter template manager
+6. Job import
+7. JD translation
+8. Career-Ops prompt generation
+9. Career-Ops result sync
+10. Jobs ranking and tagging
+11. Mass apply preparation
+12. Priority job preparation
+13. Dashboard summary</code></pre>
+
+        <h3>面试展示说法</h3>
+        <div class="note">
+          I built a personal AI-powered job search dashboard on top of the open-source Career-Ops system. Career-Ops provides the core AI job evaluation, CV tailoring, cover letter generation and pipeline tracking. My system adds a React and ASP.NET Core web layer, user preferences, language translation, SEEK and LinkedIn job import, job ranking, application tagging, mass-apply preparation, and priority-role workflows. The design follows a human-in-the-loop approach and does not automatically submit applications.
+        </div>
+      </section>
+
+      <section id="phase-two">
+        <h2>第二阶段建议</h2>
+        <ul>
+          <li>自动调用 Career-Ops CLI。</li>
+          <li>更深入解析 <code>applications.md</code>。</li>
+          <li>PDF 预览。</li>
+          <li>Gmail Job Alert 导入。</li>
+          <li>Chrome Extension。</li>
+          <li>Metabase / BI 接入。</li>
+          <li>面试准备模块。</li>
+          <li>英文口语训练。</li>
+          <li>Follow-up email generator。</li>
+          <li>Cloud deployment。</li>
+          <li>Multi-user support。</li>
+        </ul>
+      </section>
+
+      <p class="footer">
+        Source transformed from <code>/Users/happyfamily/Downloads/career_ops_based_dashboard_dev_doc.md</code>. This HTML is intended as the development brief for future implementation tasks.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

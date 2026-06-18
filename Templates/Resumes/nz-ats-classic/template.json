@@ -1,0 +1,27 @@
+{
+  "key": "nz-ats-classic",
+  "name": "NZ ATS Classic",
+  "version": "1.0.0",
+  "page": "A4",
+  "layout": "single-column",
+  "palette": "black-white",
+  "atsFriendly": true,
+  "supports": ["html", "pdf"],
+  "sections": [
+    "header",
+    "professionalSummary",
+    "technicalSkills",
+    "workExperience",
+    "projects",
+    "education",
+    "certifications"
+  ],
+  "rules": [
+    "No photo",
+    "No icons",
+    "No skill progress bars",
+    "No complex sidebars",
+    "No complex tables",
+    "Text must be selectable in exported PDF"
+  ]
+}
